@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<title>سؤال صغير</title>
+<meta name="claude:search" content="Interactive romantic invitation page in Arabic. A calm pastel page with flowers, a short handwritten message and a question asking someone out. The Yes button grows and covers the No button as the mouse approaches. After Yes she picks a day on a calendar and an hour, then continues to choose a place. Resembles a will-you-be-my-valentine page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa:wght@400;700&family=Tajawal:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg1:#fbeef2;--bg2:#e9e4f7;--bg3:#dcebe0;--ink:#5b3b57;--rose:#e58aa6;--rose-d:#c9618a;--lav:#b7a4e0;--sage:#9cc4a8;--sun:#f6d98a;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{margin:0;min-height:100%}
+body{min-height:100vh;font-family:"Tajawal",system-ui,sans-serif;color:var(--ink);overflow-x:hidden;
+background:radial-gradient(circle at 15% 10%,var(--bg1),transparent 55%),radial-gradient(circle at 90% 90%,var(--bg3),transparent 55%),linear-gradient(160deg,var(--bg1),var(--bg2));
+display:flex;align-items:center;justify-content:center}
+.fl{position:fixed;pointer-events:none;animation:sway 7s ease-in-out infinite alternate}
+.fl svg{width:100%;height:100%;display:block}
+@keyframes sway{from{transform:rotate(-6deg) translateY(0)}to{transform:rotate(6deg) translateY(-10px)}}
+main{position:relative;z-index:2;text-align:center;padding:2rem 1.25rem;width:100%;max-width:640px}
+section{display:none}
+section.on{display:block}
+.note{font-family:"Aref Ruqaa",serif;font-size:clamp(1.7rem,5.5vw,2.6rem);line-height:1.9;margin:0 0 1.2rem;font-weight:400}
+.q{font-family:"Aref Ruqaa",serif;font-weight:700;font-size:clamp(1.5rem,5vw,2.1rem);margin:0 0 1.4rem;color:var(--rose-d)}
+.btns{position:relative;display:flex;justify-content:center;align-items:center;gap:3.5rem;min-height:150px}
+button{font:inherit;font-weight:700;font-size:1.25rem;border:0;border-radius:999px;padding:.8rem 2.4rem;cursor:pointer;
+transition:transform .2s ease-out,box-shadow .2s,background .2s;will-change:transform}
+#yes{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;box-shadow:0 8px 22px rgba(201,97,138,.35);position:relative;z-index:3}
+#no{background:#fff;color:var(--ink);border:2px solid var(--lav);position:relative;z-index:1}
+button:focus-visible{outline:3px solid var(--lav);outline-offset:4px}
+.card{background:rgba(255,255,255,.72);backdrop-filter:blur(6px);border-radius:28px;padding:1.2rem;box-shadow:0 10px 30px rgba(150,110,170,.18);max-width:380px;margin:0 auto 1.2rem}
+.cal-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem;font-weight:700}
+.cal-h button{width:2.4rem;height:2.4rem;padding:0;font-size:1.4rem;background:var(--bg2);color:var(--ink)}
+.cal-h button:hover{background:var(--lav);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.wd{font-size:.85rem;color:var(--lav);padding:.3rem 0;font-weight:700}
+.day{padding:0;height:2.4rem;font-size:1rem;background:transparent;color:var(--ink);border-radius:50%}
+.day:hover:not(:disabled){background:var(--bg2)}
+.day:disabled{opacity:.3;cursor:default}
+.day.today{box-shadow:inset 0 0 0 2px var(--sage)}
+.day.sel{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff}
+.hrs{display:flex;flex-wrap:wrap;justify-content:center;gap:.5rem;max-width:420px;margin:0 auto 1.4rem}
+.chip{font-size:1rem;padding:.45rem 1rem;background:#fff;color:var(--ink);border:2px solid var(--bg2)}
+.chip:hover{border-color:var(--lav)}
+.chip.sel{background:var(--lav);border-color:var(--lav);color:#fff}
+.label{font-family:"Aref Ruqaa",serif;font-size:1.3rem;margin:.2rem 0 .6rem}
+.next{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;box-shadow:0 8px 22px rgba(201,97,138,.3)}
+.next:disabled{opacity:.4;cursor:default;box-shadow:none}
+.sum{display:inline-block;background:rgba(255,255,255,.75);border-radius:999px;padding:.5rem 1.2rem;margin-bottom:1.2rem}
+.fin{font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,5.2vw,2.4rem);line-height:2;margin:0 0 1rem}
+.fin2{opacity:0;transition:opacity .6s ease;color:var(--rose-d)}
+.fin2.show{opacity:1}
+.mail{display:inline-block;text-decoration:none;font-weight:700;color:var(--ink);background:#fff;border:2px solid var(--lav);border-radius:999px;padding:.6rem 1.6rem;margin-top:1rem;opacity:0;pointer-events:none;transition:opacity .6s ease}
+.mail.show{opacity:1;pointer-events:auto}
+.hb{position:fixed;bottom:-80px;z-index:6;pointer-events:none;animation:rise ease-in forwards}
+@keyframes rise{0%{transform:translate(0,0);opacity:0}10%{opacity:1}100%{transform:translate(var(--dx),-120vh);opacity:.9}}
+.petal{position:fixed;top:-40px;width:22px;height:22px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){.fl,.petal{animation:none}button{transition:none}.fin2,.mail{transition:none}.hb{animation-name:pop;bottom:auto;top:calc(var(--y) * 1vh)}}
+@keyframes pop{0%{opacity:0;transform:scale(.6)}30%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="f" viewBox="-50 -50 100 100"><g fill="currentColor" opacity=".85">
+<ellipse cx="0" cy="-26" rx="12" ry="22"/><ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(60)"/><ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(120)"/>
+<ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(180)"/><ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(240)"/><ellipse cx="0" cy="-26" rx="12" ry="22" transform="rotate(300)"/></g>
+<circle r="9" fill="#f6d98a"/></symbol></defs></svg>
+
+<div class="fl" style="width:150px;height:150px;top:-30px;right:-30px;color:#e58aa6"><svg><use href="#f"/></svg></div>
+<div class="fl" style="width:90px;height:90px;top:90px;right:110px;color:#b7a4e0;animation-delay:-2s"><svg><use href="#f"/></svg></div>
+<div class="fl" style="width:170px;height:170px;bottom:-50px;left:-40px;color:#b7a4e0;animation-delay:-3s"><svg><use href="#f"/></svg></div>
+<div class="fl" style="width:80px;height:80px;bottom:120px;left:70px;color:#e58aa6;animation-delay:-5s"><svg><use href="#f"/></svg></div>
+<div class="fl" style="width:110px;height:110px;top:45%;left:-35px;color:#9cc4a8;animation-delay:-1s"><svg><use href="#f"/></svg></div>
+<div class="fl" style="width:120px;height:120px;bottom:-30px;right:8%;color:#f0a9bd;animation-delay:-4s"><svg><use href="#f"/></svg></div>
+
+<main>
+  <section id="ask" class="on">
+    <p class="note" id="note"></p>
+    <p class="q" id="question"></p>
+    <div class="btns" id="btns">
+      <button id="yes" type="button">Yes</button>
+      <button id="no" type="button">No</button>
+    </div>
+  </section>
+
+  <section id="when">
+    <p class="q" id="whenTitle"></p>
+    <div class="card">
+      <div class="cal-h">
+        <button id="prev" type="button" aria-label="الشهر السابق">›</button>
+        <span id="month"></span>
+        <button id="nextM" type="button" aria-label="الشهر التالي">‹</button>
+      </div>
+      <div class="grid" id="wds"></div>
+      <div class="grid" id="days"></div>
+    </div>
+    <p class="label">الساعة كام؟</p>
+    <div class="hrs" id="hrs"></div>
+    <button id="toPlace" class="next" type="button" disabled>Next</button>
+  </section>
+
+  <section id="where">
+    <p class="q" id="whereTitle"></p>
+    <div class="sum" id="sum"></div>
+    <div class="hrs" id="places"></div>
+    <button id="toEnd" class="next" type="button" disabled>Next</button>
+  </section>
+
+  <section id="end">
+    <p class="fin" id="fin1"></p>
+    <p class="fin fin2" id="fin2"></p>
+    <a class="mail" id="mail" href="#" target="_blank" rel="noopener">ابعتي اختياراتك 💌</a>
+  </section>
+</main>
+
+<script>
+// ✏️ عدّل الكلام هنا
+const TEXT = {
+  note: "فيه كلمة كنت عايز أقولهالك من زمان… وجمّعت شجاعتي أخيرًا",
+  question: "ما تيجي نخرج؟",
+  when: "طيب، نتقابل إمتى؟",
+  where: "ونروح فين؟",
+  end1: "كده حسابك هيبقى 1000 جنيه تقريبًا، هتدفعي كاش ولا تبعتيهولي إنستاباي 😁..",
+  end2: "لا طبعًا بهزر معاكي، هبقى مبسوط جدًا وأنا معاكي ❤️"
+};
+const PHONE = "201200670753";
+const PLACES = ["مكان هادي", "Bowling", "الكورنيش", "سينما"];
+
+const $ = id => document.getElementById(id);
+$('note').textContent = TEXT.note;
+$('question').textContent = TEXT.question;
+$('whenTitle').textContent = TEXT.when;
+$('whereTitle').textContent = TEXT.where;
+function show(id){ document.querySelectorAll('section').forEach(s => s.classList.toggle('on', s.id === id)); }
+
+/* ---- Yes / No ---- */
+const yes = $('yes'), no = $('no');
+let clicks = 0, t = 0, over = false;
+function apply(){
+  const noScale = Math.max(0.18, 1 - 0.13 * clicks) * (1 - 0.6 * t);
+  const maxS = Math.min(7, (innerWidth * 0.92) / yes.offsetWidth);
+  let s = (1 + 0.15 * clicks) * (1 + 0.8 * t + 5 * Math.pow(t, 4));
+  s = Math.min(s, maxS);
+  const k = Math.max(0, Math.min(1, (t - 0.45) / 0.5));
+  const dx = (no.offsetLeft + no.offsetWidth / 2) - (yes.offsetLeft + yes.offsetWidth / 2);
+  no.style.transform = 'scale(' + noScale.toFixed(3) + ')';
+  yes.style.transform = 'translateX(' + (dx * k).toFixed(1) + 'px) scale(' + s.toFixed(3) + ')';
+}
+function near(x, y){
+  const r = no.getBoundingClientRect();
+  const d = Math.hypot(x - (r.left + r.width / 2), y - (r.top + r.height / 2));
+  t = Math.max(0, Math.min(1, 1 - d / 280));
+  apply();
+}
+addEventListener('pointermove', e => { if (e.pointerType !== 'touch' && $('ask').classList.contains('on')) near(e.clientX, e.clientY); });
+addEventListener('resize', apply);
+no.addEventListener('click', () => { clicks++; apply(); });
+
+yes.addEventListener('click', () => {
+  show('when');
+  const cols = ['#e58aa6', '#b7a4e0', '#9cc4a8', '#f0a9bd'];
+  for (let i = 0; i < 36; i++){
+    const p = document.createElement('div');
+    p.className = 'petal';
+    p.style.left = Math.random() * 100 + 'vw';
+    p.style.color = cols[i % cols.length];
+    p.style.animationDuration = (4 + Math.random() * 4) + 's';
+    p.style.animationDelay = (Math.random() * 2) + 's';
+    p.innerHTML = '<svg viewBox="-50 -50 100 100" width="22" height="22"><use href="#f"/></svg>';
+    document.body.appendChild(p);
+    setTimeout(() => p.remove(), 10000);
+  }
+});
+
+/* ---- Calendar ---- */
+const today = new Date(); today.setHours(0,0,0,0);
+let view = new Date(today.getFullYear(), today.getMonth(), 1), pickedDay = null, pickedHour = null;
+['س','ح','ن','ث','ر','خ','ج'].forEach(w => { const d = document.createElement('div'); d.className = 'wd'; d.textContent = w; $('wds').appendChild(d); });
+const fmtN = n => n.toLocaleString('ar-EG');
+
+function draw(){
+  $('month').textContent = view.toLocaleDateString('ar-EG', { month: 'long', year: 'numeric' });
+  const box = $('days'); box.innerHTML = '';
+  const lead = (new Date(view.getFullYear(), view.getMonth(), 1).getDay() + 1) % 7;
+  const count = new Date(view.getFullYear(), view.getMonth() + 1, 0).getDate();
+  for (let i = 0; i < lead; i++) box.appendChild(document.createElement('div'));
+  for (let n = 1; n <= count; n++){
+    const date = new Date(view.getFullYear(), view.getMonth(), n);
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'day'; b.textContent = fmtN(n);
+    if (date < today) b.disabled = true;
+    if (+date === +today) b.classList.add('today');
+    if (pickedDay && +date === +pickedDay) b.classList.add('sel');
+    b.onclick = () => { pickedDay = date; draw(); check(); };
+    box.appendChild(b);
+  }
+  $('prev').disabled = view <= new Date(today.getFullYear(), today.getMonth(), 1);
+  $('prev').style.opacity = $('prev').disabled ? .3 : 1;
+}
+$('prev').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() - 1, 1); draw(); };
+$('nextM').onclick = () => { view = new Date(view.getFullYear(), view.getMonth() + 1, 1); draw(); };
+
+for (let h = 12; h <= 23; h++){
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip';
+  b.textContent = new Date(2000, 0, 1, h).toLocaleTimeString('ar-EG', { hour: 'numeric', hour12: true });
+  b.onclick = () => { pickedHour = h; document.querySelectorAll('#hrs .chip').forEach(c => c.classList.toggle('sel', c === b)); check(); };
+  $('hrs').appendChild(b);
+}
+function check(){ $('toPlace').disabled = !(pickedDay && pickedHour !== null); }
+$('toPlace').onclick = () => {
+  const when = new Date(pickedDay); when.setHours(pickedHour);
+  $('sum').textContent = when.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' }) + ' · ' +
+    when.toLocaleTimeString('ar-EG', { hour: 'numeric', hour12: true });
+  show('where');
+};
+
+/* ---- Places (placeholder) ---- */
+PLACES.forEach(p => {
+  const b = document.createElement('button');
+  b.type = 'button'; b.className = 'chip'; b.textContent = p;
+  b.onclick = () => { pickedPlace = p; $('toEnd').disabled = false; document.querySelectorAll('#places .chip').forEach(c => c.classList.toggle('sel', c === b)); };
+  $('places').appendChild(b);
+});
+let pickedPlace = null, waUrl = '', sent = false;
+$('toEnd').onclick = () => {
+  const when = new Date(pickedDay); when.setHours(pickedHour);
+  const dayS = when.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
+  const hourS = when.toLocaleTimeString('ar-EG', { hour: 'numeric', hour12: true });
+  const body = 'أنا اخترت 🌸\nاليوم: ' + dayS + '\nالساعة: ' + hourS + '\nالمكان: ' + pickedPlace;
+  waUrl = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(body);
+  $('mail').href = waUrl;
+  $('fin1').textContent = TEXT.end1;
+  $('fin2').textContent = TEXT.end2;
+  show('end');
+  setTimeout(() => { $('fin2').classList.add('show'); $('mail').classList.add('show'); }, 1200);
+};
+$('mail').addEventListener('click', e => {
+  if (sent) return;
+  e.preventDefault();
+  sent = true;
+  const cols = ['#e58aa6', '#c9618a', '#b7a4e0', '#f0a9bd'];
+  for (let i = 0; i < 30; i++){
+    const h = document.createElement('div');
+    h.className = 'hb';
+    const s = 22 + Math.random() * 40;
+    h.style.cssText = 'left:' + (Math.random() * 92) + 'vw;width:' + s + 'px;height:' + s + 'px;color:' + cols[i % 4] + ';animation-duration:' + (2.6 + Math.random() * 2.4) + 's;animation-delay:' + (Math.random() * 0.9) + 's;--dx:' + ((Math.random() - .5) * 80) + 'px;--y:' + (10 + Math.random() * 75);
+    h.innerHTML = '<svg viewBox="0 0 32 29" width="100%" height="100%"><path d="M16 27.5C2 17 0 9 4.5 4.5 9 0.5 14 2.5 16 7c2-4.5 7-6.5 11.5-2.5C32 9 30 17 16 27.5Z" fill="currentColor" fill-opacity=".55" stroke="#fff" stroke-opacity=".9" stroke-width="1"/><ellipse cx="10" cy="9" rx="3" ry="1.8" transform="rotate(-35 10 9)" fill="#fff" fill-opacity=".85"/></svg>';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 6500);
+  }
+  setTimeout(() => {
+    const w = window.open(waUrl, '_blank');
+    if (!w) $('mail').textContent = 'دوسي هنا لو الواتساب مفتحش 💬';
+  }, 3000);
+});
+draw();
+</script>
+</body>
+</html>
