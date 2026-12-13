@@ -46,6 +46,11 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:4px}
 .label{font-family:"Aref Ruqaa",serif;font-size:1.3rem;margin:.2rem 0 .6rem}
 .next{background:linear-gradient(135deg,var(--rose),var(--rose-d));color:#fff;box-shadow:0 8px 22px rgba(201,97,138,.3)}
 .next:disabled{opacity:.4;cursor:default;box-shadow:none}
+.extra{max-width:420px;margin:0 auto 1.4rem}
+.extra input{width:100%;font:inherit;font-size:1.1rem;padding:.7rem 1.1rem;border:2px solid var(--lav);border-radius:999px;background:#fff;color:var(--ink);text-align:center}
+.extra input:focus-visible{outline:3px solid var(--lav);outline-offset:3px}
+.extra input::placeholder{color:#8a6b88;opacity:1}
+.extra a{color:var(--rose-d);font-weight:700}
 .sum{display:inline-block;background:rgba(255,255,255,.75);border-radius:999px;padding:.5rem 1.2rem;margin-bottom:1.2rem}
 .fin{font-family:"Aref Ruqaa",serif;font-size:clamp(1.6rem,5.2vw,2.4rem);line-height:2;margin:0 0 1rem}
 .fin2{opacity:0;transition:opacity .6s ease;color:var(--rose-d)}
@@ -104,6 +109,7 @@ button:focus-visible{outline:3px solid var(--lav);outline-offset:4px}
     <p class="q" id="whereTitle"></p>
     <div class="sum" id="sum"></div>
     <div class="hrs" id="places"></div>
+    <div class="extra" id="extra"></div>
     <button id="toEnd" class="next" type="button" disabled>Next</button>
   </section>
 
@@ -126,6 +132,14 @@ const TEXT = {
 };
 const PHONE = "201200670753";
 const PLACES = ["مكان هادي", "Bowling", "الكورنيش", "سينما"];
+// ✅ ضيفي أسماء الأفلام هنا من موقع Vox، مثلًا: ["فيلم 1", "فيلم 2"]. لو فاضية هتكتب اسم الفيلم بإيدها
+const MOVIES = [];
+const VOX = "https://egy.voxcinemas.com/showtimes?c=city-centre-alexandria";
+const EXTRA = {
+  "مكان هادي": { label: "اختاري مكان بتحبيه", tag: "المكان اللي اختارته" },
+  "الكورنيش": { label: "منطقة", tag: "المنطقة" },
+  "سينما": { label: "اكتبي اسم الفيلم", tag: "الفيلم" }
+};
 
 const $ = id => document.getElementById(id);
 $('note').textContent = TEXT.note;
@@ -220,15 +234,40 @@ $('toPlace').onclick = () => {
 PLACES.forEach(p => {
   const b = document.createElement('button');
   b.type = 'button'; b.className = 'chip'; b.textContent = p;
-  b.onclick = () => { pickedPlace = p; $('toEnd').disabled = false; document.querySelectorAll('#places .chip').forEach(c => c.classList.toggle('sel', c === b)); };
+  b.onclick = () => { pickedPlace = p; pickedExtra = ''; document.querySelectorAll('#places .chip').forEach(c => c.classList.toggle('sel', c === b)); renderExtra(p); };
   $('places').appendChild(b);
 });
-let pickedPlace = null, waUrl = '', sent = false;
+let pickedPlace = null, pickedExtra = '', waUrl = '', sent = false;
+function renderExtra(p){
+  const box = $('extra'); box.innerHTML = '';
+  const cfg = EXTRA[p];
+  if (!cfg){ $('toEnd').disabled = false; return; }
+  $('toEnd').disabled = true;
+  const lab = document.createElement('p'); lab.className = 'label'; lab.textContent = cfg.label; box.appendChild(lab);
+  if (p === 'سينما' && MOVIES.length){
+    const wrap = document.createElement('div'); wrap.className = 'hrs';
+    MOVIES.forEach(m => {
+      const c = document.createElement('button'); c.type = 'button'; c.className = 'chip'; c.textContent = m;
+      c.onclick = () => { pickedExtra = m; wrap.querySelectorAll('.chip').forEach(x => x.classList.toggle('sel', x === c)); $('toEnd').disabled = false; };
+      wrap.appendChild(c);
+    });
+    box.appendChild(wrap);
+    return;
+  }
+  lab.remove(); const inp = document.createElement('input'); inp.type = 'text'; inp.maxLength = 80; inp.placeholder = cfg.label; inp.setAttribute('aria-label', cfg.label);
+  inp.oninput = () => { pickedExtra = inp.value.trim(); $('toEnd').disabled = !pickedExtra; };
+  box.appendChild(inp);
+  if (p === 'سينما'){
+    const a = document.createElement('a'); a.href = VOX; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = 'شوفي الأفلام الموجودة 🎬';
+    const w = document.createElement('p'); w.appendChild(a); box.appendChild(w);
+  }
+}
 $('toEnd').onclick = () => {
   const when = new Date(pickedDay); when.setHours(pickedHour);
   const dayS = when.toLocaleDateString('ar-EG', { weekday: 'long', day: 'numeric', month: 'long' });
   const hourS = when.toLocaleTimeString('ar-EG', { hour: 'numeric', hour12: true });
-  const body = 'أنا اخترت 🌸\nاليوم: ' + dayS + '\nالساعة: ' + hourS + '\nالمكان: ' + pickedPlace;
+  const body = 'أنا اخترت 🌸\nاليوم: ' + dayS + '\nالساعة: ' + hourS + '\nالمكان: ' + pickedPlace + (pickedExtra ? ' (' + EXTRA[pickedPlace].tag + ': ' + pickedExtra + ')' : '');
   waUrl = 'https://wa.me/' + PHONE + '?text=' + encodeURIComponent(body);
   $('mail').href = waUrl;
   $('fin1').textContent = TEXT.end1;
